@@ -7,9 +7,10 @@ interface PreloaderProps {
 }
 
 const PRELOAD_IMAGES = [
-  asset('/assets/artworks/sketch_mother_child_portrait.png'),
-  asset('/assets/artworks/watercolor_sunset_landscape.jpg'),
-  asset('/assets/artworks/craft_playing_cards_trio.jpg'),
+  asset('/assets/work/dance_stage_gola.jpg'),
+  asset('/assets/work/painting_dome_sunset.jpg'),
+  asset('/assets/work/drawing_cards_trio.jpg'),
+  asset('/assets/work/art_owl_bodyart.jpg'),
 ];
 
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];

@@ -32,7 +32,7 @@ jobs:
 
       - name: Build for GitHub Pages
         env:
-          VITE_BASE_PATH: /Portfolio_Tripathi/
+          VITE_BASE_PATH: /
         run: npm run build
 
       - name: Add SPA 404 fallback

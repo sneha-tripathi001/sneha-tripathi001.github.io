@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { asset } from '../lib/asset';
 import '../styles/preloader.css';
 
 interface PreloaderProps {
@@ -6,9 +7,9 @@ interface PreloaderProps {
 }
 
 const PRELOAD_IMAGES = [
-  '/assets/artworks/sketch_mother_child_portrait.png',
-  '/assets/artworks/watercolor_sunset_landscape.jpg',
-  '/assets/artworks/craft_playing_cards_trio.jpg',
+  asset('/assets/artworks/sketch_mother_child_portrait.png'),
+  asset('/assets/artworks/watercolor_sunset_landscape.jpg'),
+  asset('/assets/artworks/craft_playing_cards_trio.jpg'),
 ];
 
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { scholasticAwards, certificate } from '../data/profile';
+import { asset } from '../lib/asset';
 import { ZoomIn, X, CheckCircle2, ArrowUpRight } from '../components/Icons';
 import { useSound } from '../components/Audio';
 import { SplitFloatText } from '../components/SplitFloatText';
@@ -92,7 +93,7 @@ export function Achievements() {
           >
             <div style={{ position: 'relative', aspectRatio: '16 / 10', overflow: 'hidden', background: '#0a0d1a' }}>
               <img
-                src="/assets/work/dance_stage_gola.jpg"
+                src={asset('/assets/work/dance_stage_gola.jpg')}
                 alt="Sneha Tripathi performing on stage in Basti"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               />
@@ -140,8 +141,8 @@ export function Achievements() {
           >
             <div style={{ height: '260px', overflow: 'hidden' }}>
               <video
-                src="/assets/films/court.mp4"
-                poster="/assets/films/court.jpg"
+                src={asset('/assets/films/court.mp4')}
+                poster={asset('/assets/films/court.jpg')}
                 autoPlay
                 loop
                 muted

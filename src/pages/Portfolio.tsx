@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { creativeActivities, CreativeActivity } from '../data/profile';
+import { asset } from '../lib/asset';
 import { BubblePlayground } from '../components/BubblePlayground';
 import { SplitFloatText, ScrambleFloatText } from '../components/SplitFloatText';
 import { FloatingReelCards3D } from '../components/FloatingReelCards3D';
@@ -161,8 +162,8 @@ export function Portfolio() {
                     />
                   ) : (
                     <video
-                      src={`/assets/films/${item.film}.mp4`}
-                      poster={`/assets/films/${item.film}.jpg`}
+                      src={asset(`/assets/films/${item.film}.mp4`)}
+                      poster={asset(`/assets/films/${item.film}.jpg`)}
                       autoPlay
                       loop
                       muted
@@ -274,8 +275,8 @@ export function Portfolio() {
                 </div>
               ) : (
                 <video
-                  src={`/assets/films/${activeModalItem.film}.mp4`}
-                  poster={`/assets/films/${activeModalItem.film}.jpg`}
+                  src={asset(`/assets/films/${activeModalItem.film}.mp4`)}
+                  poster={asset(`/assets/films/${activeModalItem.film}.jpg`)}
                   autoPlay
                   loop
                   muted

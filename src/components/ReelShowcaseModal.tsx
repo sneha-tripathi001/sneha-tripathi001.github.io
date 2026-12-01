@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Play, Pause, Volume2, VolumeX, X } from './Icons';
+import { asset } from '../lib/asset';
 
 interface ReelShowcaseModalProps {
   isOpen: boolean;
@@ -18,8 +19,8 @@ export function ReelShowcaseModal({
   onClose,
   title = 'Sneha Tripathi — 2026 Creative Reel',
   subtitle = 'Fine Art · Dance Choreography · Content Direction · Stage & Voice',
-  src = '/assets/films/showreel.mp4',
-  poster = '/assets/films/showreel.jpg',
+  src = asset('/assets/films/showreel.mp4'),
+  poster = asset('/assets/films/showreel.jpg'),
 }: ReelShowcaseModalProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(true);

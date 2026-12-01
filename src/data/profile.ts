@@ -4,6 +4,8 @@
  * Strict privacy: Phone number and residential address omitted.
  */
 
+import { asset } from '../lib/asset';
+
 export const profile = {
   name: 'Sneha Tripathi',
   firstName: 'Sneha',
@@ -130,7 +132,7 @@ export const authenticWorks = [
     subtitle: '2nd Position Award Winner · Classical & Folk Stage Choreography',
     category: 'Performing Arts',
     date: 'Awarded Festival Routine',
-    image: '/assets/work/dance_stage_gola.jpg',
+    image: asset('/assets/work/dance_stage_gola.jpg'),
     aspect: 'Choreography & Rhythm',
     description:
       'Sneha performing and choreographing on the grand festival stage in Basti (Nagar Palika Parishad), securing 2nd prize for synchronized choreography, dynamic stage presence, and graceful folk rhythm.',
@@ -144,7 +146,7 @@ export const authenticWorks = [
     subtitle: 'Original Fine Art Painting · Watercolor & Fine-line Inks',
     category: 'Fine Art & Painting',
     date: 'Studio Sketchbook Series',
-    image: '/assets/work/painting_dome_sunset.jpg',
+    image: asset('/assets/work/painting_dome_sunset.jpg'),
     aspect: 'Architectural Heritage & Color',
     description:
       'A delicate study of Indian architectural heritage — a domed chhatri standing against a warm twilight sky with swallows in flight, rendered with soft watercolor gradients and fine pigment inks.',
@@ -158,7 +160,7 @@ export const authenticWorks = [
     subtitle: 'Signed Hand-Drawn Inks · July 28, 2023',
     category: 'Illustration & Drawing',
     date: 'Signed 28/07/2023',
-    image: '/assets/work/drawing_cards_trio.jpg',
+    image: asset('/assets/work/drawing_cards_trio.jpg'),
     aspect: 'Heraldic Linework & Marker Art',
     description:
       'Original hand-drawn playing cards featuring the Jack of Spades, Queen of Diamonds, and King of Clubs with meticulous linework, vibrant ink coloring, and artist signature.',
@@ -172,7 +174,7 @@ export const authenticWorks = [
     subtitle: 'Ornamental Hand & Wrist Illustration',
     category: 'Ornamental Art & Embellishment',
     date: 'Botanical Series',
-    image: '/assets/work/art_owl_bodyart.jpg',
+    image: asset('/assets/work/art_owl_bodyart.jpg'),
     aspect: 'Ornamental Symmetry & Color Harmony',
     description:
       'A jeweled ornamental owl illustration drawn on the wrist, framed against lush garden greenery. Features rich jewel tones in purple, magenta, and turquoise with intricate mandala feather patterning.',
@@ -191,7 +193,7 @@ export const creativeActivities: CreativeActivity[] = [
       'Original paintings across watercolors, acrylics, and sketching — from Rajasthani heritage domes at sunset to fine-line ink illustrations and botanical studies.',
     impact: 'Develop artistic expression, patience and acute observational precision.',
     film: 'brush',
-    image: '/assets/work/painting_dome_sunset.jpg',
+    image: asset('/assets/work/painting_dome_sunset.jpg'),
     tags: ['Heritage Sunset Dome', 'Acrylics & Inks', 'Pencil Sketching', 'Watercolor'],
     aspect: 'Fine Art & Drawing',
   },
@@ -204,7 +206,7 @@ export const creativeActivities: CreativeActivity[] = [
       'Dance is where rhythm translates into physical geometry. Sneha has performed and choreographed on public and collegiate festival stages, winning 2nd position in Basti.',
     impact: 'Instilled confidence, spatial discipline, stage timing, and physical storytelling.',
     film: 'motion',
-    image: '/assets/work/dance_stage_gola.jpg',
+    image: asset('/assets/work/dance_stage_gola.jpg'),
     tags: ['Basti Dance 2nd Position', 'Stage Performance', 'Classical & Contemporary', 'Rhythm'],
     aspect: 'Performing Arts',
   },
@@ -217,7 +219,7 @@ export const creativeActivities: CreativeActivity[] = [
       'Hand-drawn ink and marker illustrations including the signed Royal Court Trio (Jack, Queen & King) on paper, combining historical ornament with crisp modern drafting.',
     impact: 'Mastery of line weight, marker saturation, and character design balance.',
     film: 'craft',
-    image: '/assets/work/drawing_cards_trio.jpg',
+    image: asset('/assets/work/drawing_cards_trio.jpg'),
     tags: ['Signed Original Art', 'Ink & Marker', 'Heraldic Design', 'Character Linework'],
     aspect: 'Ink Illustration',
   },
@@ -230,7 +232,7 @@ export const creativeActivities: CreativeActivity[] = [
       'Intricate ornamental illustrations and wrist body art, featuring vibrant jewel-toned mandala owls and botanical flourishes with geometric precision.',
     impact: 'Precision brushwork on organic curves, color harmony, and micro-detailing.',
     film: 'atelier',
-    image: '/assets/work/art_owl_bodyart.jpg',
+    image: asset('/assets/work/art_owl_bodyart.jpg'),
     tags: ['Jeweled Mandala Owl', 'Body Art', 'Color Harmony', 'Micro Detailing'],
     aspect: 'Ornamental Design',
   },
@@ -372,7 +374,7 @@ export const certificate = {
   issuer: 'Simplilearn SkillUp',
   date: '16th May 2025',
   mode: 'Online Professional Credential',
-  image: '/assets/certificate.webp',
+  image: asset('/assets/certificate.webp'),
   summary:
     'Demonstrated initiative in applying human-centered design principles, empathy mapping, ideation, and rapid prototyping.',
 };

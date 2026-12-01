@@ -11,9 +11,25 @@ import {
 import { routes } from '../data/profile';
 import { getLenis } from './scroll';
 
+const BASE_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
+const stripBase = (pathname: string) => {
+  if (BASE_PREFIX && pathname.startsWith(BASE_PREFIX)) {
+    const rest = pathname.slice(BASE_PREFIX.length);
+    return rest === '' ? '/' : rest;
+  }
+  return pathname;
+};
+
 const normalize = (value: string) => {
-  const clean = value.split('?')[0].split('#')[0].replace(/\/+$/, '');
+  const clean = stripBase(value.split('?')[0].split('#')[0]).replace(/\/+$/, '');
   return clean === '' ? '/' : clean;
+};
+
+const withBase = (path: string) => {
+  const clean = normalize(path);
+  if (!BASE_PREFIX) return clean;
+  return clean === '/' ? `${BASE_PREFIX}/` : `${BASE_PREFIX}${clean}`;
 };
 
 const routeFor = (path: string) => routes.find((r) => r.path === path) ?? routes[0];
@@ -44,13 +60,14 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   const navigate = useCallback(
     (to: string, options?: { replace?: boolean }) => {
       const next = normalize(to);
+      const browserUrl = withBase(next);
       const hashAt = to.indexOf('#');
       const hash = hashAt >= 0 ? to.slice(hashAt) : '';
       const samePath = next === normalize(window.location.pathname) && next === path;
 
       if (samePath) {
         if (hash) {
-          window.history.pushState({}, '', next + hash);
+          window.history.pushState({}, '', browserUrl + hash);
           const target = document.getElementById(hash.slice(1));
           const lenis = getLenis();
           if (target && lenis) lenis.scrollTo(target, { offset: -84, duration: 1.2 });
@@ -63,8 +80,8 @@ export function RouterProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      if (options?.replace) window.history.replaceState({}, '', next + hash);
-      else window.history.pushState({}, '', next + hash);
+      if (options?.replace) window.history.replaceState({}, '', browserUrl + hash);
+      else window.history.pushState({}, '', browserUrl + hash);
 
       // Start the next page at its top immediately, so the outgoing page never
       // leaves the incoming one parked halfway down.
@@ -113,7 +130,7 @@ export function Link({ to, children, onClick, ...rest }: LinkProps) {
 
   return (
     <a
-      href={to}
+      href={withBase(to)}
       onClick={(event) => {
         onClick?.(event);
         if (event.defaultPrevented) return;

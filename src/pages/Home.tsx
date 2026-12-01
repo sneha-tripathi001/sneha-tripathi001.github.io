@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { profile, creativeActivities, scholasticAwards, meaningfulQuotes } from '../data/profile';
 import { Link } from '../lib/router';
+import { asset } from '../lib/asset';
 import { ArrowUpRight, Play } from '../components/Icons';
 import { useSound } from '../components/Audio';
 import { HeroAuthenticWorksShowcase } from '../components/HeroAuthenticWorksShowcase';
@@ -46,8 +47,8 @@ export function Home({ ready: _ready }: { ready: boolean }) {
       open: true,
       title: 'Sneha Tripathi — Creative Practice Reel',
       subtitle: 'Painting · Dance Choreography · Content Direction · Ceramics · Stage & Voice',
-      src: '/assets/films/showreel.mp4',
-      poster: '/assets/films/showreel.jpg',
+      src: asset('/assets/films/showreel.mp4'),
+      poster: asset('/assets/films/showreel.jpg'),
     });
   };
 
@@ -172,8 +173,8 @@ export function Home({ ready: _ready }: { ready: boolean }) {
               onMouseEnter={playTick}
             >
               <video
-                src="/assets/films/brush.mp4"
-                poster="/assets/films/brush.jpg"
+                src={asset('/assets/films/brush.mp4')}
+                poster={asset('/assets/films/brush.jpg')}
                 autoPlay
                 loop
                 muted
@@ -231,8 +232,8 @@ export function Home({ ready: _ready }: { ready: boolean }) {
               onMouseLeave={handleReelMouseLeave}
             >
               <video
-                src="/assets/films/showreel.mp4"
-                poster="/assets/films/showreel.jpg"
+                src={asset('/assets/films/showreel.mp4')}
+                poster={asset('/assets/films/showreel.jpg')}
                 autoPlay
                 loop
                 muted
@@ -298,8 +299,8 @@ export function Home({ ready: _ready }: { ready: boolean }) {
               >
                 <div className="lusion-project-media">
                   <video
-                    src={`/assets/films/${item.film}.mp4`}
-                    poster={`/assets/films/${item.film}.jpg`}
+                    src={asset(`/assets/films/${item.film}.mp4`)}
+                    poster={asset(`/assets/films/${item.film}.jpg`)}
                     autoPlay
                     loop
                     muted

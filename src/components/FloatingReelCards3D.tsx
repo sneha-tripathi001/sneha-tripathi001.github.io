@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { creativeActivities, CreativeActivity } from '../data/profile';
+import { asset } from '../lib/asset';
 
 interface FloatingReelCards3DProps {
   onSelectCard?: (item: CreativeActivity) => void;
@@ -105,8 +106,8 @@ export function FloatingReelCards3D(_props: FloatingReelCards3DProps = {}) {
               >
                 <div className="floating-3d-video-media">
                   <video
-                    src={`/assets/films/${item.film}.mp4`}
-                    poster={`/assets/films/${item.film}.jpg`}
+                    src={asset(`/assets/films/${item.film}.mp4`)}
+                    poster={asset(`/assets/films/${item.film}.jpg`)}
                     autoPlay
                     loop
                     muted
@@ -158,8 +159,8 @@ export function FloatingReelCards3D(_props: FloatingReelCards3DProps = {}) {
             <div key={item.id} className="mobile-reel-card">
               <div className="mobile-reel-media">
                 <video
-                  src={`/assets/films/${item.film}.mp4`}
-                  poster={`/assets/films/${item.film}.jpg`}
+                  src={asset(`/assets/films/${item.film}.mp4`)}
+                  poster={asset(`/assets/films/${item.film}.jpg`)}
                   autoPlay
                   loop
                   muted

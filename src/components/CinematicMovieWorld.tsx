@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { asset } from '../lib/asset';
 
 interface Realm {
   id: string;
@@ -21,7 +22,7 @@ const REALMS: Realm[] = [
     aspect: 'ORIGINAL WATERCOLOR PAINTING',
     quote: '‘A delicate architectural study of Rajasthani domes against a glowing twilight sky with swallows in flight.’',
     film: 'brush',
-    posterImage: '/assets/work/painting_dome_sunset.jpg',
+    posterImage: asset('/assets/work/painting_dome_sunset.jpg'),
     zPos: 0,
     xOffset: 0,
   },
@@ -32,7 +33,7 @@ const REALMS: Realm[] = [
     aspect: '2ND POSITION AWARD WINNER',
     quote: '‘Leading stage choreography and classical folk routines in Basti, celebrated for rhythm, poise, and synchrony.’',
     film: 'motion',
-    posterImage: '/assets/work/dance_stage_gola.jpg',
+    posterImage: asset('/assets/work/dance_stage_gola.jpg'),
     zPos: -22,
     xOffset: 0.45,
   },
@@ -43,7 +44,7 @@ const REALMS: Realm[] = [
     aspect: 'SIGNED ORIGINAL ARTWORK (2023)',
     quote: '‘Intricate heraldic linework on paper depicting Jack, Queen, and King with vivid color saturation and precision.’',
     film: 'craft',
-    posterImage: '/assets/work/drawing_cards_trio.jpg',
+    posterImage: asset('/assets/work/drawing_cards_trio.jpg'),
     zPos: -44,
     xOffset: -0.45,
   },
@@ -54,7 +55,7 @@ const REALMS: Realm[] = [
     aspect: 'ORNAMENTAL HARMONY & COLOR',
     quote: '‘Jeweled wrist mandala illustration blending amethyst, ruby, and turquoise with intricate feather patterns.’',
     film: 'reel',
-    posterImage: '/assets/work/art_owl_bodyart.jpg',
+    posterImage: asset('/assets/work/art_owl_bodyart.jpg'),
     zPos: -66,
     xOffset: 0.35,
   },
@@ -65,7 +66,7 @@ const REALMS: Realm[] = [
     aspect: 'STATE-LEVEL ATHLETICS & CAPTAINCY',
     quote: '‘State-Level Basketball Athlete and Blue House Captain: teamwork, composure, and leading people forward together.’',
     film: 'court',
-    posterImage: '/assets/films/court.jpg',
+    posterImage: asset('/assets/films/court.jpg'),
     zPos: -88,
     xOffset: 0,
   },
@@ -181,7 +182,7 @@ export function CinematicMovieWorld() {
       group.position.set(realm.xOffset * initialFraming.xScale, initialFraming.yCenter, realm.zPos);
 
       // 1. Instant poster texture fallback so screen is never blank or half-black
-      const posterTex = textureLoader.load(realm.posterImage || `/assets/films/${realm.film}.jpg`);
+      const posterTex = textureLoader.load(realm.posterImage || asset(`/assets/films/${realm.film}.jpg`));
       posterTex.colorSpace = THREE.SRGBColorSpace;
       posterTex.minFilter = THREE.LinearFilter;
       posterTex.magFilter = THREE.LinearFilter;
@@ -211,8 +212,8 @@ export function CinematicMovieWorld() {
 
       // 2. Video element for continuous live playback texture
       const video = document.createElement('video');
-      video.src = `/assets/films/${realm.film}.mp4`;
-      video.poster = realm.posterImage || `/assets/films/${realm.film}.jpg`;
+      video.src = asset(`/assets/films/${realm.film}.mp4`);
+      video.poster = realm.posterImage || asset(`/assets/films/${realm.film}.jpg`);
       video.loop = true;
       video.muted = true;
       video.playsInline = true;

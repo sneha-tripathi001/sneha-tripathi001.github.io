@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { asset } from '../lib/asset';
 
 type SoundContextType = {
   isPlaying: boolean;
@@ -33,7 +34,7 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     // Initialize HTML5 Audio with Ludovico Einaudi - Nuvole Bianche
-    const audio = new Audio('/assets/audio/nuvole_bianche.mp3');
+    const audio = new Audio(asset('/assets/audio/nuvole_bianche.mp3'));
     audio.loop = true;
     audio.volume = 0.42; // Atmospheric, lush ambient piano level
     audio.preload = 'auto';

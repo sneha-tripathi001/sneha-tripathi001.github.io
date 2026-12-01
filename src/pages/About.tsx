@@ -1,5 +1,6 @@
 import { profile, education } from '../data/profile';
 import { Link } from '../lib/router';
+import { asset } from '../lib/asset';
 import { ArrowUpRight } from '../components/Icons';
 import { useSound } from '../components/Audio';
 import { SplitFloatText } from '../components/SplitFloatText';
@@ -285,7 +286,7 @@ export function About() {
           <div className="about-art-showcase-box">
             <div className="about-art-img-wrap">
               <img
-                src="/assets/work/painting_dome_sunset.jpg"
+                src={asset('/assets/work/painting_dome_sunset.jpg')}
                 alt="Original Heritage Sunset Dome Watercolor by Sneha Tripathi"
               />
             </div>

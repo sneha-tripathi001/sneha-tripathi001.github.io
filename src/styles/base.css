@@ -1,0 +1,236 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   SNEHA TRIPATHI — OFFICIAL LUSION DESIGN SYSTEM
+   Strict White Theme · 12-Column Grid · High-Craft Interactive Micro-UX
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/assets/fonts/inter-var.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('/assets/fonts/fraunces-roman.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('/assets/fonts/fraunces-italic.woff2') format('woff2');
+}
+
+:root {
+  /* Official Lusion Color Tokens (Pure White Theme) */
+  --color-white: #ffffff;
+  --color-off-white: #f0f1fa;
+  --color-dark-white: #e4e6ef;
+  --color-off-white-semi: rgba(240, 241, 250, 0.75);
+  --color-black: #000000;
+  --color-blue: #1a2ffb; /* Lusion Signature Electric Blue */
+  --color-dark-blue: #0016ec;
+  --color-grey-blue: #2b2e3a;
+  --color-grey-text: #666a7b;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-strong: rgba(0, 0, 0, 0.16);
+
+  /* Layout Primitives (Exact Lusion Grid) */
+  --grid-gap: 2vw;
+  --grid-space: calc((100% - 11 * var(--grid-gap)) / 12);
+  --global-border-radius: 20px;
+  --base-padding-x: max(5vw, 40px);
+  --base-padding-y: clamp(30px, 4vw, 50px);
+  --header-size: clamp(1rem, 1vw, 1.5rem);
+  --cross-size: clamp(0.875rem, 1vw, 1.5rem);
+
+  /* Fonts */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  color-scheme: light;
+}
+
+@media (max-width: 812px) {
+  :root {
+    --grid-gap: 4vw;
+    --global-border-radius: 14px;
+    --base-padding-x: 20px;
+    --base-padding-y: 24px;
+  }
+}
+
+/* Global Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.25;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-white);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* Base Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 450;
+  letter-spacing: -0.03em;
+  color: var(--color-black);
+  margin: 0;
+}
+
+p {
+  color: var(--color-grey-text);
+  line-height: 1.55;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* 12-Column Grid Primitives */
+.lusion-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  width: 100%;
+}
+
+@media (max-width: 812px) {
+  .lusion-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.lusion-container {
+  width: 100%;
+  padding-left: var(--base-padding-x);
+  padding-right: var(--base-padding-x);
+}
+
+.lusion-col-2 { grid-column: span 2; }
+.lusion-col-4 { grid-column: span 4; }
+.lusion-col-5 { grid-column: span 5; }
+.lusion-col-6 { grid-column: span 6; }
+.lusion-col-7 { grid-column: span 7; }
+.lusion-col-8 { grid-column: span 8; }
+.lusion-col-12 { grid-column: span 12; }
+
+@media (max-width: 812px) {
+  .lusion-col-2,
+  .lusion-col-4,
+  .lusion-col-5,
+  .lusion-col-6,
+  .lusion-col-7,
+  .lusion-col-8,
+  .lusion-col-12 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Technical HUD & Crosshairs */
+.lusion-cross {
+  position: relative;
+  width: var(--cross-size);
+  height: var(--cross-size);
+  display: inline-block;
+}
+
+.lusion-cross::before,
+.lusion-cross::after {
+  content: '';
+  position: absolute;
+  background-color: var(--color-black);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.lusion-cross::before {
+  width: 100%;
+  height: 1px;
+}
+
+.lusion-cross::after {
+  height: 100%;
+  width: 1px;
+}
+
+/* Status Indicator Dot */
+.status-dot-lusion {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+/* Accessibility Skip Link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  z-index: 99999;
+  background: var(--color-black);
+  color: var(--color-white);
+  padding: 8px 16px;
+  font-size: 0.8125rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}

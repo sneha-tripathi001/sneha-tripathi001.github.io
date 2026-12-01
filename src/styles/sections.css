@@ -1,0 +1,2984 @@
+/* ==========================================================================
+   SNEHA TRIPATHI — EXACT LUSION SECTIONS & COMPONENT STYLING (WHITE THEME)
+   ========================================================================== */
+
+/* App Shell */
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(180deg, #f4f5fc 0%, #ffffff 30%, #ffffff 78%, #f4f6fc 100%);
+  color: var(--color-black);
+}
+
+/* Subtle Liquid Cursor Trail Canvas behind UI */
+.cursor-trail-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Custom Magnetic Cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(26, 47, 251, 0.85);
+  pointer-events: none;
+  z-index: 99999;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    opacity 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mix-blend-mode: normal;
+}
+
+.custom-cursor.hovering {
+  width: 58px;
+  height: 58px;
+  background: rgba(26, 47, 251, 0.94);
+  box-shadow: 0 10px 28px rgba(26, 47, 251, 0.28);
+}
+
+.custom-cursor .cursor-text {
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor {
+    display: none;
+  }
+}
+
+/* Right-Edge Lusion Vertical Scroll Indicator Pill */
+.lusion-scroll-indicator {
+  position: fixed;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 130px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.08);
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.4;
+  transition: opacity 0.35s ease;
+}
+
+.lusion-scroll-indicator.is-active {
+  opacity: 1;
+}
+
+.lusion-scroll-indicator-bar {
+  width: 100%;
+  height: 34px;
+  border-radius: 99px;
+  background: var(--color-black);
+  transition: transform 0.06s linear;
+}
+
+/* Page Layer */
+.page-content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  pointer-events: auto;
+}
+
+.lusion-hud-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-blue);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   LUSION HEADER (#header)
+   ========================================================================== */
+.lusion-header-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 1.4rem var(--base-padding-x);
+  pointer-events: none;
+  font-size: var(--header-size);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.lusion-header-wrap.is-scrolled {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  padding: 0.85rem var(--base-padding-x);
+}
+
+.lusion-header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.lusion-header-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  color: var(--color-black);
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  transition: all 0.25s ease;
+}
+
+.lusion-header-logo:hover {
+  border-color: var(--color-blue);
+  box-shadow: 0 4px 14px rgba(26, 47, 251, 0.08);
+}
+
+.lusion-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  pointer-events: auto;
+}
+
+/* Sound Button */
+.lusion-sound-btn {
+  position: relative;
+  height: 3.1em;
+  width: 3.1em;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.25s ease;
+}
+
+.lusion-sound-btn:hover {
+  background: var(--color-dark-white);
+  transform: scale(1.04);
+}
+
+.lusion-sound-muted-line {
+  width: 12px;
+  height: 1.8px;
+  border-radius: 2px;
+  background: var(--color-black);
+}
+
+.lusion-sound-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.lusion-sound-bar {
+  width: 2px;
+  background-color: var(--color-blue);
+  border-radius: 1px;
+  transition: height 0.15s ease;
+}
+
+.lusion-sound-bar.playing {
+  animation: lusion-sound-pulse 0.8s infinite ease-in-out alternate;
+}
+
+.lusion-sound-bar:nth-child(1) { height: 40%; animation-delay: 0.1s; }
+.lusion-sound-bar:nth-child(2) { height: 85%; animation-delay: 0.3s; }
+.lusion-sound-bar:nth-child(3) { height: 100%; animation-delay: 0.15s; }
+.lusion-sound-bar:nth-child(4) { height: 50%; animation-delay: 0.4s; }
+
+@keyframes lusion-sound-pulse {
+  0% { transform: scaleY(0.25); }
+  100% { transform: scaleY(1); }
+}
+
+/* Lusion Expanding Pill Button ("Let's talk" / "Our Approach") */
+.lusion-talk-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625em;
+  padding: 0 1.55em;
+  height: 3.1em;
+  border-radius: 6.25em;
+  background: var(--color-grey-blue);
+  color: var(--color-white);
+  font-size: 0.875em;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  cursor: pointer;
+  transition: color 0.4s ease;
+}
+
+.lusion-talk-btn--white {
+  background: #ffffff;
+  color: var(--color-black);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.lusion-talk-btn--white .lusion-talk-btn-dot {
+  background: var(--color-black);
+}
+
+.lusion-talk-btn-dot {
+  position: relative;
+  width: 0.38em;
+  height: 0.38em;
+  border-radius: 50%;
+  background: var(--color-white);
+  z-index: 2;
+  transition: transform 0.5s cubic-bezier(0.35, 0, 0, 1), background-color 0.4s ease;
+}
+
+.lusion-talk-btn-text {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.4s cubic-bezier(0.35, 0, 0, 1);
+}
+
+.lusion-talk-btn-arrow {
+  position: absolute;
+  right: 1.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(3em, 0, 0);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0, 1);
+  z-index: 2;
+  color: var(--color-white);
+}
+
+.lusion-talk-btn:hover {
+  color: var(--color-white);
+}
+
+.lusion-talk-btn:hover .lusion-talk-btn-dot {
+  transform: scale(46);
+  background: var(--color-blue);
+}
+
+.lusion-talk-btn:hover .lusion-talk-btn-text {
+  transform: translate3d(-0.95em, 0, 0);
+}
+
+.lusion-talk-btn:hover .lusion-talk-btn-arrow {
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 812px) {
+  .lusion-header-wrap .lusion-talk-btn {
+    display: none;
+  }
+}
+
+/* Lusion Menu Button with 2 Dots Rotating */
+.lusion-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65em;
+  padding: 0 1.4em;
+  height: 3.1em;
+  border-radius: 6.25em;
+  background: var(--color-dark-white);
+  color: var(--color-black);
+  font-size: 0.875em;
+  font-weight: 500;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lusion-menu-btn:hover {
+  background: var(--color-white);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.lusion-menu-dots {
+  display: flex;
+  gap: 3px;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.1, 1);
+}
+
+.lusion-menu-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.lusion-menu-btn:hover .lusion-menu-dots {
+  transform: rotate(270deg);
+}
+
+/* ==========================================================================
+   LUSION HERO (#home-hero) — CENTERED STATEMENT + FRAMED 3D STAGE BELOW
+   ========================================================================== */
+.lusion-hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: calc(var(--base-padding-y) * 2.1 + 1.2em);
+  padding-bottom: var(--base-padding-y);
+}
+
+.lusion-hero-headline-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 2.25rem;
+  width: 100%;
+}
+
+.lusion-hero-name {
+  font-size: clamp(3.6rem, 11vw, 10.5rem);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: var(--color-black);
+  text-transform: uppercase;
+  margin: 0;
+  display: inline-block;
+  width: 100%;
+}
+
+.lusion-hero-name em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--color-blue);
+  text-transform: none;
+}
+
+.lusion-hero-quote {
+  font-size: clamp(1.1rem, 1.85vw, 1.55rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  color: var(--color-grey-text);
+  max-width: 860px;
+  margin: 1.35rem auto 0;
+}
+
+.lusion-hero-quote em {
+  color: var(--color-black);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.lusion-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+
+.lusion-hero-badge {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.85rem;
+  border-radius: 99px;
+  background: var(--color-off-white);
+  border: 1px solid var(--color-border);
+  color: var(--color-grey-text);
+  font-weight: 500;
+}
+
+.lusion-hero-title {
+  font-size: clamp(2rem, 3.2vw, 3.4rem);
+  font-weight: 450;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-black);
+  text-align: center;
+}
+
+.lusion-hero-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--color-blue);
+}
+
+/* Framed Lusion Rounded 3D Viewport */
+.lusion-hero-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(340px, 53vh, 560px);
+  border-radius: var(--global-border-radius);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #e7ecf9 58%, #dce2f4 100%);
+  border: 1px solid rgba(26, 47, 251, 0.12);
+  box-shadow: 0 26px 70px -22px rgba(20, 28, 70, 0.12);
+  cursor: pointer;
+}
+
+.lusion-hero-stage canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* Lusion Hero Scroll Container with 4 Crosses */
+.lusion-scroll-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.25rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-grey-text);
+}
+
+.lusion-cross-row {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+}
+
+@media (max-width: 812px) {
+  .lusion-scroll-container {
+    font-size: 0.6875rem;
+    gap: 0.5rem;
+  }
+  .lusion-cross-row {
+    gap: 0.9rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .lusion-scroll-container {
+    font-size: 0.625rem;
+  }
+  .lusion-scroll-container > div:last-child {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   LUSION SCROLL BLUE RIBBON (#home-reel & #home-goal continuous curve)
+   ========================================================================== */
+.lusion-reel-section {
+  position: relative;
+  overflow: clip;
+  padding-top: calc(var(--base-padding-y) * 2.4);
+  padding-bottom: calc(var(--base-padding-y) * 2.2);
+}
+
+.scroll-blue-ribbon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.scroll-blue-ribbon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lusion-reel-foreground {
+  position: relative;
+  z-index: 2;
+}
+
+.lusion-reel-title {
+  font-size: clamp(3.1rem, 8.2vw, 8.2rem);
+  font-weight: 450;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: 3rem;
+}
+
+.lusion-reel-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+}
+
+.lusion-reel-heading-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: 2.5rem;
+  margin-bottom: 4.5rem;
+  align-items: center;
+}
+
+.lusion-reel-thumb-card {
+  grid-column: 1 / span 5;
+  position: relative;
+  aspect-ratio: 16 / 9.5;
+  border-radius: var(--global-border-radius);
+  overflow: hidden;
+  border: 1px solid rgba(26, 47, 251, 0.16);
+  box-shadow: 0 24px 55px rgba(26, 47, 251, 0.14);
+  cursor: pointer;
+  background: #e8edfa;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lusion-reel-thumb-card:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.lusion-reel-thumb-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lusion-reel-thumb-badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+.lusion-reel-text-col {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  font-size: clamp(1.1rem, 1.45vw, 1.4rem);
+  color: var(--color-black);
+  line-height: 1.5;
+}
+
+@media (max-width: 812px) {
+  .lusion-reel-title {
+    font-size: clamp(2.3rem, 9.5vw, 3.6rem);
+    line-height: 1.08;
+    margin-bottom: 1.75rem;
+  }
+  .lusion-reel-heading-row {
+    grid-template-columns: 1fr;
+    row-gap: 1.75rem;
+    margin-bottom: 2.75rem;
+  }
+  .lusion-reel-thumb-card,
+  .lusion-reel-text-col {
+    grid-column: 1 / -1;
+  }
+  .lusion-reel-text-col {
+    gap: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}
+
+/* Full-width 3D Perspective Play Reel Frame with Corner Crosshairs & Chevrons */
+.lusion-reel-frame-wrap {
+  position: relative;
+  perspective: 1400px;
+}
+
+.lusion-reel-deco-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--color-black);
+  overflow: hidden;
+}
+
+.lusion-video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--global-border-radius);
+  overflow: hidden;
+  box-shadow: 0 32px 90px -22px rgba(15, 23, 42, 0.22);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #f0f1fa;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.lusion-video-container video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.lusion-play-reel-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.08) 70%);
+  transition: background 0.35s ease;
+}
+
+.lusion-video-container:hover .lusion-play-reel-overlay {
+  background: radial-gradient(circle, rgba(26, 47, 251, 0.22) 0%, rgba(0, 0, 0, 0.14) 80%);
+}
+
+.lusion-play-reel-word {
+  color: #ffffff;
+  font-size: clamp(1.75rem, 5vw, 4.8rem);
+  font-weight: 450;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
+}
+
+.lusion-play-watch-btn {
+  width: clamp(78px, 8vw, 120px);
+  height: clamp(50px, 5.2vw, 76px);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--color-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, color 0.3s ease;
+}
+
+.lusion-video-container:hover .lusion-play-watch-btn {
+  transform: scale(1.1);
+  background: var(--color-blue);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   LUSION FEATURED WORK (.project-list)
+   ========================================================================== */
+.lusion-featured-section {
+  padding-top: calc(var(--base-padding-y) * 2);
+  padding-bottom: calc(var(--base-padding-y) * 2);
+  border-top: 1px solid var(--color-border);
+}
+
+.lusion-featured-header {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  margin-bottom: 4rem;
+  align-items: flex-end;
+}
+
+.lusion-featured-title {
+  grid-column: 1 / span 6;
+  font-size: clamp(2.8rem, 6.2vw, 5.8rem);
+  font-weight: 450;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.lusion-featured-disclaimer {
+  grid-column: 7 / span 6;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-grey-text);
+  line-height: 1.6;
+}
+
+@media (max-width: 812px) {
+  .lusion-featured-header {
+    grid-template-columns: 1fr;
+    row-gap: 1.35rem;
+    margin-bottom: 2.5rem;
+    align-items: flex-start;
+  }
+  .lusion-featured-title,
+  .lusion-featured-disclaimer {
+    grid-column: 1 / -1;
+  }
+  .lusion-featured-title {
+    font-size: clamp(2.3rem, 9.5vw, 3.6rem);
+    line-height: 1.08;
+  }
+}
+
+.lusion-project-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: 4.5rem;
+  align-items: start;
+}
+
+.lusion-project-item {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lusion-project-item--staggered:nth-child(even) {
+  margin-top: 4.5rem;
+}
+
+@media (max-width: 812px) {
+  .lusion-project-grid {
+    grid-template-columns: 1fr;
+    row-gap: 2.5rem;
+  }
+  .lusion-project-item,
+  .lusion-project-item--staggered:nth-child(even) {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+
+.lusion-project-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--global-border-radius);
+  overflow: hidden;
+  background: var(--color-off-white);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+}
+
+.lusion-project-item:hover .lusion-project-media {
+  transform: perspective(1000px) rotateX(1.5deg) rotateY(-1.5deg) translateY(-4px);
+  box-shadow: 0 28px 64px rgba(26, 47, 251, 0.14);
+}
+
+.lusion-project-media video,
+.lusion-project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lusion-project-item:hover .lusion-project-media video,
+.lusion-project-item:hover .lusion-project-media img {
+  transform: scale(1.06);
+}
+
+.lusion-project-footer {
+  padding-top: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.lusion-project-line-1 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-grey-text);
+}
+
+.lusion-project-line-2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(1.45rem, 2.3vw, 2.15rem);
+  font-weight: 450;
+  letter-spacing: -0.025em;
+  color: var(--color-black);
+}
+
+.lusion-project-line-2 svg {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+
+.lusion-project-item:hover .lusion-project-line-2 svg {
+  transform: translate3d(5px, -5px, 0);
+  color: var(--color-blue);
+}
+
+/* ==========================================================================
+   LUSION GOAL SECTION + FLOATING 3D REEL CARDS STREAM (WHITE-SKY THEME)
+   ========================================================================== */
+.lusion-goal-section {
+  position: relative;
+  overflow: clip;
+  padding-top: calc(var(--base-padding-y) * 2.2);
+  background: linear-gradient(180deg, #ffffff 0%, #eff4ff 35%, #e6eeff 72%, #ffffff 100%);
+  border-top: 1px solid var(--color-border);
+}
+
+.lusion-goal-header-row {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.lusion-goal-title {
+  grid-column: 1 / span 7;
+  font-size: clamp(2.8rem, 6vw, 5.8rem);
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.lusion-goal-copy {
+  grid-column: 8 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-black);
+  align-self: end;
+}
+
+@media (max-width: 812px) {
+  .lusion-goal-header-row {
+    grid-template-columns: 1fr;
+    row-gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .lusion-goal-title,
+  .lusion-goal-copy {
+    grid-column: 1 / -1;
+  }
+  .lusion-goal-title {
+    font-size: clamp(2.25rem, 9.2vw, 3.5rem);
+    line-height: 1.08;
+  }
+  .lusion-goal-copy {
+    font-size: 1rem;
+    line-height: 1.6;
+    gap: 1rem;
+  }
+}
+
+.floating-tunnel-stage {
+  position: relative;
+  height: 220vh;
+  z-index: 2;
+}
+
+.floating-tunnel-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-tunnel-center-label {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  pointer-events: none;
+  padding: 0 1.5rem;
+}
+
+.floating-tunnel-backdrop-word {
+  font-size: clamp(2.6rem, 6.2vw, 6.2rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: rgba(26, 47, 251, 0.14);
+  line-height: 0.96;
+  margin-top: 0.65rem;
+}
+
+.floating-tunnel-perspective {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.floating-3d-video-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(250px, 27vw, 390px);
+  border-radius: var(--global-border-radius);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(26, 47, 251, 0.16);
+  box-shadow: 0 28px 68px -18px rgba(17, 24, 39, 0.2);
+  padding: 10px;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.floating-3d-video-card:hover {
+  border-color: var(--color-blue);
+  box-shadow: 0 34px 80px -12px rgba(26, 47, 251, 0.28);
+}
+
+.floating-3d-video-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eef2ff;
+}
+
+.floating-3d-video-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.floating-3d-play-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-blue);
+}
+
+.floating-3d-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 6px 4px;
+}
+
+.floating-3d-card-cat {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-grey-text);
+  display: block;
+}
+
+.floating-3d-card-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-black);
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   FULLSCREEN CINEMA VIDEO OVERLAY MODAL
+   ========================================================================== */
+.lusion-video-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(244, 246, 252, 0.88);
+  backdrop-filter: blur(26px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--base-padding-y) var(--base-padding-x);
+}
+
+.lusion-video-overlay-card {
+  width: 100%;
+  max-width: 1060px;
+  background: #ffffff;
+  border-radius: var(--global-border-radius);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 36px 110px rgba(15, 23, 42, 0.2);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lusion-video-overlay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.lusion-video-overlay-title {
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  margin-top: 4px;
+}
+
+.lusion-video-overlay-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.lusion-video-overlay-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+.lusion-video-overlay-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lusion-overlay-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--color-off-white);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.lusion-overlay-ctrl-btn:hover {
+  background: var(--color-blue);
+  color: #ffffff;
+}
+
+.lusion-overlay-progress {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-dark-white);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.lusion-overlay-progress-fill {
+  height: 100%;
+  background: var(--color-blue);
+  transition: width 0.08s linear;
+}
+
+/* ==========================================================================
+   LUSION BUBBLE PLAYGROUND (#projects)
+   ========================================================================== */
+.lusion-bubble-container,
+.bubble-canvas-container {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 60vh, 580px);
+  border-radius: var(--global-border-radius);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, rgba(240, 241, 250, 0.94) 0%, rgba(255, 255, 255, 0.99) 75%);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 12px 44px rgba(0, 0, 0, 0.05);
+  margin-bottom: 3rem;
+}
+
+.lusion-bubble-container canvas,
+.bubble-canvas-container canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lusion-bubble-hud,
+.bubble-hud-overlay {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  max-width: 440px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 8;
+}
+
+.bubble-hud-overlay .hud-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--color-blue);
+  letter-spacing: 0.08em;
+}
+
+.lusion-bubble-actions,
+.bubble-controls {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  left: 16px;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  z-index: 10;
+}
+
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 99px;
+  background: var(--color-black);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pill-button:hover {
+  background: var(--color-blue);
+  transform: translateY(-1px);
+}
+
+.pill-button-outline {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-black);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.pill-button-outline:hover {
+  background: #ffffff;
+  border-color: var(--color-blue);
+  color: var(--color-blue);
+}
+
+.tag-chip {
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-black);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================================================
+   LUSION 3D SCROLL MOVIE VOYAGE (#home-movie-voyage)
+   Cinematic scroll-scrubbed camera flight through 3D film portals
+   ========================================================================== */
+.cinematic-voyage-section {
+  position: relative;
+  width: 100%;
+  height: 300vh;
+  background: var(--color-off-white);
+}
+
+.cinematic-voyage-sticky {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cinematic-voyage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.cinematic-voyage-hud-top {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--base-padding-y) * 2 + 2.4rem) var(--base-padding-x) 0;
+  pointer-events: none;
+}
+
+.cinematic-voyage-hud-bottom {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: var(--base-padding-y) var(--base-padding-x);
+  pointer-events: none;
+}
+
+.cinematic-voyage-title-card {
+  max-width: 680px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 1.5rem 2rem;
+  border-radius: var(--global-border-radius);
+  border: 1px solid rgba(26, 47, 251, 0.15);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+  pointer-events: auto;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.cinematic-voyage-meter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--color-black);
+  text-transform: uppercase;
+}
+
+.cinematic-voyage-progress-bar {
+  width: 140px;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.cinematic-voyage-progress-fill {
+  height: 100%;
+  background: var(--color-blue);
+  transition: width 0.05s linear;
+}
+
+/* ==========================================================================
+   DIRECT MAIL DISPATCH TERMINAL (CONTACT PAGE)
+   ========================================================================== */
+.direct-mail-terminal {
+  padding: clamp(2rem, 4.5vw, 3.5rem);
+  border-radius: var(--global-border-radius);
+  background: #ffffff;
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 16px 50px -15px rgba(20, 28, 70, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.mail-intent-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .mail-intent-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mail-intent-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1.25rem 1.4rem;
+  border-radius: 1rem;
+  background: var(--color-off-white);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--color-black);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mail-intent-btn:hover {
+  background: #ffffff;
+  border-color: var(--color-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(26, 47, 251, 0.09);
+}
+
+.mail-intent-btn-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 0.25rem;
+}
+
+.mail-intent-btn-desc {
+  font-size: 0.8125rem;
+  color: var(--color-grey-text);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   AWWWARDS SOTD / DENNIS SNELLENBERG HERO PRESENTATION: SNEHA TRIPATHI
+   Precision Swiss Grotesque (Plus Jakarta Sans) with cohesive optical balance,
+   tight letter-spacing, architectural metadata bar, and verified credentials.
+   ========================================================================== */
+.hero-masthead-wrap {
+  width: 100%;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.hero-context-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-grey-text);
+}
+
+.hero-context-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-black);
+  font-weight: 600;
+}
+
+.hero-context-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.6875rem;
+}
+
+.hero-monumental-name {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(3.6rem, 10vw, 9.6rem);
+  font-weight: 650;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  color: var(--color-black);
+  margin: 0.35rem 0 0.65rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.28em;
+  row-gap: 0;
+  text-transform: none;
+}
+
+.hero-monumental-name .hero-first-name {
+  color: var(--color-black);
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-monumental-name .hero-last-name {
+  color: var(--color-black);
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-monumental-name .hero-name-period {
+  color: var(--color-blue);
+  font-weight: 700;
+  display: inline-block;
+  margin-left: -0.05em;
+}
+
+.hero-role-identity-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: clamp(0.95rem, 1.3vw, 1.25rem);
+  color: var(--color-black);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.25rem;
+}
+
+.hero-role-tag {
+  color: var(--color-blue);
+  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(26, 47, 251, 0.06);
+  padding: 4px 12px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-role-divider {
+  color: var(--color-border-strong);
+  font-weight: 300;
+}
+
+.hero-role-disciplines {
+  color: var(--color-grey-text);
+  font-size: clamp(0.875rem, 1.15vw, 1.05rem);
+}
+
+.hero-authentic-quote-box {
+  margin-top: 0.25rem;
+  padding: 1.25rem 1.6rem;
+  background: linear-gradient(135deg, rgba(244, 246, 252, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%);
+  border-left: 3px solid var(--color-blue);
+  border-radius: 0 12px 12px 0;
+  max-width: 900px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+}
+
+.hero-authentic-quote-text {
+  font-size: clamp(1rem, 1.4vw, 1.22rem);
+  line-height: 1.55;
+  color: var(--color-black);
+  font-style: italic;
+  font-weight: 450;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.hero-proof-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.hero-proof-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--color-black);
+  transition: all 0.2s ease;
+}
+
+.hero-proof-chip:hover {
+  border-color: var(--color-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(26, 47, 251, 0.08);
+}
+
+.hero-proof-chip-star {
+  color: var(--color-blue);
+  font-size: 0.75rem;
+}
+
+.hero-proof-chip-val {
+  font-weight: 700;
+  color: var(--color-blue);
+}
+
+.hero-proof-chip-sep {
+  opacity: 0.35;
+}
+
+/* ==========================================================================
+   HERO AUTHENTIC WORKS SHOWCASE
+   Interactive 3D gallery of Sneha's verified real dance and artwork
+   ========================================================================== */
+.hero-authentic-showcase-container {
+  width: 100%;
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hero-authentic-tab-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-authentic-badge-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-authentic-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-authentic-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: var(--color-off-white);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-black);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-authentic-tab-btn:hover {
+  background: #ffffff;
+  border-color: var(--color-blue);
+  transform: translateY(-1px);
+}
+
+.hero-authentic-tab-btn.is-active {
+  background: var(--color-black);
+  color: #ffffff;
+  border-color: var(--color-black);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.hero-authentic-tab-btn.is-active .hero-tab-idx {
+  color: var(--color-blue);
+}
+
+.hero-tab-idx {
+  font-weight: 700;
+  color: var(--color-grey-text);
+}
+
+.hero-tab-name {
+  font-weight: 500;
+}
+
+/* Showcase Main Grid */
+.hero-showcase-main-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+@media (max-width: 992px) {
+  .hero-showcase-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left Featured Art Card */
+.hero-featured-art-card {
+  position: relative;
+  border-radius: var(--global-border-radius);
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease;
+  min-height: 480px;
+  display: flex;
+}
+
+.hero-featured-art-card:hover {
+  box-shadow: 0 28px 60px rgba(26, 47, 251, 0.12);
+}
+
+.hero-art-media-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  overflow: hidden;
+  background: #0d0e15;
+}
+
+.hero-art-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-featured-art-card:hover .hero-art-image {
+  transform: scale(1.035);
+}
+
+.hero-art-overlay-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0) 30%,
+    rgba(0, 0, 0, 0.5) 65%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-art-top-badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 5;
+}
+
+.hero-art-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-black);
+}
+
+.hero-art-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.hero-art-inspect-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-art-caption-box {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2.25rem 2rem 1.75rem;
+  z-index: 5;
+  color: #ffffff;
+}
+
+.hero-art-aspect {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: #a5b4fc;
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.hero-art-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin: 0 0 0.6rem 0;
+  color: #ffffff;
+}
+
+.hero-art-desc {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0 0 1rem 0;
+  max-width: 640px;
+}
+
+.hero-art-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hero-art-tag-pill {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.14);
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Right Thumbnails Column */
+.hero-thumbs-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero-thumbs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-thumbs-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-blue);
+  font-weight: 600;
+}
+
+.hero-thumbs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.hero-thumb-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--color-off-white);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-thumb-item:hover {
+  background: #ffffff;
+  border-color: var(--color-blue);
+  transform: translateX(4px);
+  box-shadow: 0 6px 20px rgba(26, 47, 251, 0.08);
+}
+
+.hero-thumb-item.is-active {
+  background: #ffffff;
+  border-color: var(--color-blue);
+  box-shadow: 0 8px 24px rgba(26, 47, 251, 0.12);
+}
+
+.hero-thumb-media {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #000000;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.hero-thumb-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-thumb-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-thumb-idx {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--color-blue);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.hero-thumb-title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-black);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-thumb-date {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-grey-text);
+  margin-top: 2px;
+  display: block;
+}
+
+.hero-thumb-arrow {
+  color: var(--color-grey-text);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.hero-thumb-item:hover .hero-thumb-arrow,
+.hero-thumb-item.is-active .hero-thumb-arrow {
+  color: var(--color-blue);
+  transform: translate(2px, -2px);
+}
+
+/* Integrated Soundtrack Card */
+.hero-soundtrack-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.hero-soundtrack-card:hover {
+  border-color: var(--color-blue);
+  box-shadow: 0 10px 28px rgba(26, 47, 251, 0.1);
+  transform: translateY(-1px);
+}
+
+.soundtrack-wave-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+  width: 22px;
+  flex-shrink: 0;
+}
+
+.soundtrack-bar {
+  width: 3px;
+  background: var(--color-blue);
+  border-radius: 1.5px;
+  height: 35%;
+  transition: height 0.15s ease;
+}
+
+.soundtrack-bar.playing {
+  animation: soundtrack-pulse 0.9s infinite ease-in-out alternate;
+}
+
+.soundtrack-bar:nth-child(1) { height: 40%; animation-delay: 0.1s; }
+.soundtrack-bar:nth-child(2) { height: 90%; animation-delay: 0.3s; }
+.soundtrack-bar:nth-child(3) { height: 100%; animation-delay: 0.15s; }
+.soundtrack-bar:nth-child(4) { height: 50%; animation-delay: 0.4s; }
+
+@keyframes soundtrack-pulse {
+  0% { transform: scaleY(0.2); }
+  100% { transform: scaleY(1); }
+}
+
+.soundtrack-text-box {
+  flex: 1;
+  min-width: 0;
+}
+
+.soundtrack-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: var(--color-blue);
+  font-weight: 700;
+  display: block;
+}
+
+.soundtrack-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-black);
+  margin: 2px 0 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.soundtrack-play-toggle {
+  background: var(--color-black);
+  color: #ffffff;
+  border: none;
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-soundtrack-card:hover .soundtrack-play-toggle {
+  background: var(--color-blue);
+  transform: scale(1.05);
+}
+
+/* Lightbox Modal */
+.hero-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  cursor: zoom-out;
+  animation: lightbox-fade 0.25s ease-out;
+}
+
+@keyframes lightbox-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-lightbox-content {
+  position: relative;
+  max-width: 1080px;
+  width: 100%;
+  max-height: 90vh;
+  background: #ffffff;
+  border-radius: var(--global-border-radius);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  cursor: default;
+}
+
+@media (max-width: 860px) {
+  .hero-lightbox-content {
+    grid-template-columns: 1fr;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+}
+
+.hero-lightbox-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-black);
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hero-lightbox-close-btn:hover {
+  background: var(--color-black);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.hero-lightbox-image-wrap {
+  background: #0b0c12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.hero-lightbox-img {
+  width: 100%;
+  height: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  display: block;
+}
+
+.hero-lightbox-details {
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-lightbox-details h2 {
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin: 0.75rem 0 0.5rem 0;
+  color: var(--color-black);
+}
+
+.lightbox-subtitle {
+  font-size: 1rem;
+  color: var(--color-blue);
+  font-weight: 500;
+  margin: 0 0 1.25rem 0;
+}
+
+.lightbox-description {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-grey-text);
+  margin: 0 0 1.75rem 0;
+}
+
+.lightbox-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   MOVING APP-STYLE ICONS DOCK & KINETIC RIBBON (STEADY, NO BOUNCE)
+   ========================================================================== */
+@keyframes app-ribbon-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-33.333%, 0, 0);
+  }
+}
+
+.lusion-side-dock-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.moving-app-dock-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.moving-app-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  min-width: 0;
+}
+
+.moving-app-tile:hover {
+  border-color: var(--color-blue);
+  box-shadow: 0 10px 22px rgba(26, 47, 251, 0.09);
+}
+
+.moving-app-squircle {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.moving-app-squircle--sm {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.moving-app-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.moving-app-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-black);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.moving-app-sub {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--color-grey-text);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.moving-app-ribbon-wrap {
+  width: 100%;
+  overflow: hidden;
+  padding: 0.75rem 0;
+  mask-image: linear-gradient(90deg, transparent 0%, #000000 8%, #000000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 8%, #000000 92%, transparent 100%);
+}
+
+.moving-app-ribbon-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  animation: app-ribbon-scroll 34s linear infinite;
+}
+
+.moving-app-ribbon-wrap:hover .moving-app-ribbon-track {
+  animation-play-state: paused;
+}
+
+.moving-app-pill-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+  flex-shrink: 0;
+}
+
+/* Reusable Responsive Grids */
+.responsive-two-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.responsive-three-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.about-philosophy-card {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-art-showcase-box {
+  border-radius: var(--global-border-radius);
+  overflow: hidden;
+  border: 1px solid rgba(26, 47, 251, 0.16);
+  position: relative;
+  box-shadow: 0 22px 50px rgba(26, 47, 251, 0.12);
+  background: #0a0d1a;
+}
+
+.about-art-img-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.about-art-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-art-caption-strip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.about-art-caption-tag {
+  font-size: 0.6875rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.about-art-caption-title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0;
+}
+
+.about-art-caption-meta {
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   HERO PROOF CHIPS (STRUCTURED METRIC + SUBTITLE CARDS)
+   ========================================================================== */
+.hero-proof-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.hero-proof-chip {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  color: var(--color-black);
+  transition: all 0.2s ease;
+}
+
+.hero-proof-chip-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-proof-chip-sub {
+  color: var(--color-grey-text);
+  font-size: 0.72rem;
+}
+
+/* Grid shrink safety so cards never overflow mobile viewports */
+.hero-showcase-main-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   UNIVERSAL RESPONSIVE COMPATIBILITY: PHONES, TABLETS & LAPTOPS
+   ========================================================================== */
+
+/* --- REEL TUNNEL & MOBILE REEL DECK (#home-goal) --- */
+.desktop-only-tunnel {
+  display: block;
+}
+.mobile-tablet-reel-deck {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .responsive-three-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about-philosophy-card {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .desktop-only-tunnel {
+    display: none !important;
+  }
+  .mobile-tablet-reel-deck {
+    display: block !important;
+    position: relative;
+    z-index: 10;
+    padding: 0 var(--base-padding-x) 4rem;
+  }
+
+  .mobile-reel-track-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    padding: 0 0.25rem;
+    gap: 0.5rem;
+  }
+
+  .mobile-reel-counter {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-blue);
+    letter-spacing: 0.08em;
+  }
+
+  .mobile-reel-horizontal-track {
+    display: flex;
+    gap: 1.15rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.5rem 0.25rem 1.25rem;
+    scrollbar-width: none;
+  }
+  .mobile-reel-horizontal-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-reel-card {
+    flex: 0 0 82vw;
+    max-width: 360px;
+    scroll-snap-align: start;
+    background: #ffffff;
+    border-radius: var(--global-border-radius);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-reel-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9.5;
+    overflow: hidden;
+    background: #eef2ff;
+  }
+
+  .mobile-reel-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mobile-reel-index-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--color-black);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .mobile-reel-content {
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .mobile-reel-aspect {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: var(--color-blue);
+    font-weight: 600;
+  }
+
+  .mobile-reel-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--color-black);
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .mobile-reel-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 0.5rem;
+  }
+
+  .mobile-reel-tag-chip {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: var(--color-off-white);
+    color: var(--color-grey-text);
+  }
+
+  .mobile-reel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 0.75rem;
+  }
+
+  .mobile-reel-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(0, 0, 0, 0.15);
+    transition: all 0.25s ease;
+  }
+
+  .mobile-reel-dot.is-active {
+    width: 22px;
+    background: var(--color-blue);
+  }
+}
+
+/* --- CINEMATIC MOVIE WORLD 16:9 RESPONSIVE HUD --- */
+.cinematic-voyage-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cinematic-tag-desktop {
+  display: inline-block;
+}
+.cinematic-tag-mobile {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .cinematic-tag-desktop {
+    display: none !important;
+  }
+  .cinematic-tag-mobile {
+    display: inline-block !important;
+  }
+}
+
+.cinematic-chapter-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cinematic-percent-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-grey-text);
+}
+
+.cinematic-title-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  gap: 0.5rem;
+}
+
+.cinematic-advance-hint {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-grey-text);
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+.cinematic-card-title {
+  font-size: clamp(1.35rem, 2.5vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-black);
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+
+.cinematic-card-quote {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-grey-text);
+  font-style: italic;
+  margin: 0;
+}
+
+.cinematic-chapter-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.cinematic-step-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: rgba(0, 0, 0, 0.4);
+  font-weight: 400;
+  transition: color 0.25s ease;
+}
+
+.cinematic-step-item.is-active {
+  color: var(--color-blue);
+  font-weight: 700;
+}
+
+.cinematic-step-bar {
+  width: 6px;
+  height: 1.5px;
+  background: currentColor;
+  transition: width 0.25s ease;
+}
+
+.cinematic-step-item.is-active .cinematic-step-bar {
+  width: 18px;
+}
+
+@media (max-width: 900px) {
+  .desktop-track-indicator {
+    display: none !important;
+  }
+}
+
+@media (max-width: 812px) {
+  .lusion-scroll-indicator {
+    display: none !important;
+  }
+
+  .responsive-two-grid,
+  .responsive-three-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .moving-app-dock-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.75rem;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .moving-app-dock-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .moving-app-tile {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+  }
+
+  /* Clean frosted bar for Movie World top HUD on phones */
+  .cinematic-voyage-section {
+    height: 240vh;
+  }
+
+  .cinematic-voyage-hud-top {
+    margin: calc(var(--base-padding-y) + 2.8rem) var(--base-padding-x) 0 !important;
+    padding: 8px 14px !important;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .cinematic-voyage-progress-bar {
+    width: 56px;
+  }
+
+  .cinematic-voyage-hud-bottom {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 0.65rem;
+    padding: 0 var(--base-padding-x) 1.25rem !important;
+  }
+
+  .cinematic-chapter-stepper {
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    width: fit-content;
+    margin: 0 auto;
+    padding: 5px 14px;
+    border-radius: 99px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .cinematic-step-name {
+    display: none;
+  }
+
+  .cinematic-step-item {
+    font-size: 0.6875rem;
+    gap: 4px;
+  }
+
+  .cinematic-voyage-title-card {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 1rem 1.15rem !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  }
+
+  .cinematic-card-title {
+    font-size: clamp(1.1rem, 4.5vw, 1.35rem) !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  .cinematic-card-quote {
+    font-size: 0.8125rem !important;
+    line-height: 1.4 !important;
+  }
+
+  /* HERO CLEAN MOBILE STACK (ZERO OVERLAPPING TEXTS ON IMAGES) */
+  .lusion-hero-section {
+    padding-top: calc(var(--base-padding-y) * 2 + 2.2rem) !important;
+    gap: 1.25rem;
+  }
+
+  .hero-context-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.65rem;
+  }
+
+  .hero-context-right {
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    font-size: 0.625rem;
+  }
+
+  .hero-monumental-name {
+    font-size: clamp(2.85rem, 13.5vw, 4.5rem) !important;
+    line-height: 0.96 !important;
+    column-gap: 0.18em;
+    margin: 0.15rem 0 0.35rem 0;
+  }
+
+  .hero-role-divider {
+    display: none;
+  }
+
+  .hero-role-disciplines {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  /* 2x2 Clean Proof Metric Cards on Mobile */
+  .hero-proof-chips-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+
+  .hero-proof-chip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    min-width: 0;
+  }
+
+  .hero-proof-chip-sub {
+    font-size: 0.65rem;
+    line-height: 1.25;
+  }
+
+  /* Stack artwork caption BELOW image cleanly on mobile so 0 text overlaps artwork! */
+  .hero-featured-art-card {
+    flex-direction: column !important;
+    min-height: 0 !important;
+  }
+
+  .hero-art-media-wrap {
+    min-height: 0 !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-art-overlay-gradient {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, transparent 45%) !important;
+  }
+
+  .hero-art-top-badge {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    gap: 8px;
+  }
+
+  .hero-art-pill {
+    font-size: 0.625rem;
+    padding: 5px 10px;
+    max-width: 62%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hero-art-inspect-pill {
+    font-size: 0.625rem;
+    padding: 5px 10px;
+  }
+
+  .hero-art-caption-box {
+    position: static !important;
+    background: #ffffff !important;
+    color: var(--color-black) !important;
+    padding: 1.15rem !important;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .hero-art-aspect {
+    color: var(--color-blue) !important;
+    font-size: 0.6875rem !important;
+  }
+
+  .hero-art-title {
+    color: var(--color-black) !important;
+    font-size: 1.25rem !important;
+    margin-bottom: 0.4rem !important;
+  }
+
+  .hero-art-desc {
+    color: var(--color-grey-text) !important;
+    font-size: 0.875rem !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .hero-art-tag-pill {
+    background: var(--color-off-white) !important;
+    color: var(--color-black) !important;
+    border-color: var(--color-border) !important;
+    font-size: 0.625rem !important;
+  }
+
+  .hero-authentic-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    scrollbar-width: none;
+  }
+  .hero-authentic-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .hero-authentic-tab-btn {
+    flex-shrink: 0;
+  }
+
+  .hero-soundtrack-card {
+    padding: 12px 14px;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* About Page artwork caption sits cleanly below painting on mobile */
+  .about-art-caption-strip {
+    position: static !important;
+    background: #ffffff !important;
+    color: var(--color-black) !important;
+    border-top: 1px solid var(--color-border);
+    padding: 1rem 1.15rem !important;
+  }
+  .about-art-caption-tag {
+    color: var(--color-blue) !important;
+  }
+  .about-art-caption-title {
+    color: var(--color-black) !important;
+  }
+  .about-art-caption-meta {
+    color: var(--color-grey-text) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .lusion-header-wrap {
+    padding: 0.85rem 1rem !important;
+  }
+  .lusion-header-wrap.is-scrolled {
+    padding: 0.65rem 1rem !important;
+  }
+  .lusion-header-logo {
+    padding: 6px 12px !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.02em;
+  }
+  .lusion-sound-btn {
+    height: 2.6em !important;
+    width: 2.6em !important;
+  }
+  .lusion-menu-btn {
+    height: 2.6em !important;
+    padding: 0 1.1em !important;
+    font-size: 0.8rem !important;
+  }
+  .hero-authentic-quote-box {
+    padding: 0.9rem 1.1rem !important;
+  }
+  .hero-authentic-quote-text {
+    font-size: 0.92rem !important;
+  }
+  .bubble-hud-overlay {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    padding: 8px 12px;
+  }
+  .bubble-controls {
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    justify-content: center;
+  }
+}
+
+
+
+
+

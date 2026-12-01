@@ -1,0 +1,10 @@
+node_modules
+dist
+.incoming
+.backup_original
+.DS_Store
+*.log
+tsconfig.tsbuildinfo
+.vercel
+.netlify
+

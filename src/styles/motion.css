@@ -1,0 +1,159 @@
+/* ==========================================================================
+   SNEHA TRIPATHI — ANIMATIONS & KINETIC MOTION (LUSION LEVEL)
+   ========================================================================== */
+
+/* Fullscreen Aperture Preloader */
+.lusion-preloader {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lusion-preloader.finished {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.04);
+}
+
+.loader-gauge-wrap {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-gauge-svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.loader-track {
+  fill: none;
+  stroke: rgba(10, 10, 12, 0.08);
+  stroke-width: 2;
+}
+
+.loader-indicator {
+  fill: none;
+  stroke: var(--color-blue);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.12s ease-out;
+}
+
+.loader-counter-box {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.loader-number {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--color-black);
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.loader-status {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-grey-text);
+  margin-top: 6px;
+}
+
+.loader-bottom-hud {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: var(--color-grey-text);
+  text-transform: uppercase;
+}
+
+/* Curtain Wipe Layers */
+.curtain-wipe-left,
+.curtain-wipe-right {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 50vw;
+  background-color: #ffffff;
+  z-index: 99998;
+  pointer-events: none;
+  transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.curtain-wipe-left {
+  left: 0;
+  transform-origin: left;
+}
+
+.curtain-wipe-right {
+  right: 0;
+  transform-origin: right;
+}
+
+.curtains-open .curtain-wipe-left {
+  transform: translateX(-100%);
+}
+
+.curtains-open .curtain-wipe-right {
+  transform: translateX(100%);
+}
+
+/* Infinite Marquee Animation */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Floating Reel Chevron Stream */
+.reel-chevron-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: marquee-scroll 14s linear infinite;
+  will-change: transform;
+}

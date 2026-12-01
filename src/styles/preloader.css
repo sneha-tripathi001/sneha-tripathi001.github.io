@@ -1,0 +1,244 @@
+/* ==========================================================================
+   LUSION-STYLE ODOMETER + GEOMETRIC "S" MARK PRELOADER (#preloader)
+   ========================================================================== */
+#preloader.lusion-exact-preloader {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  background-color: #000000;
+  color: #ffffff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.65s cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+#preloader.lusion-exact-preloader.is-revealing {
+  background-color: transparent;
+  pointer-events: none;
+}
+
+#preloader.lusion-exact-preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Lusion dark curtain layer that parts / fades cleanly at 100% */
+.lusion-preloader-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, #0a0d1a 0%, #000000 72%);
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 1;
+}
+
+#preloader.lusion-exact-preloader.is-revealing .lusion-preloader-backdrop {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+/* Center Architectural Progress Bar + Geometric "S" Mark */
+.lusion-preloader-center {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  transform: translateY(-4vh);
+}
+
+.lusion-preloader-stage {
+  position: relative;
+  width: clamp(132px, 16vw, 190px);
+  height: clamp(132px, 16vw, 190px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Lusion-style Horizontal Progress Capsule Track during 0 -> 99 */
+.lusion-preloader-bar-wrap {
+  position: absolute;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lusion-preloader-bar-wrap.is-morphed {
+  opacity: 0;
+  transform: scaleX(0.25) scaleY(1.6);
+  pointer-events: none;
+}
+
+.lusion-preloader-bar-fill {
+  height: 100%;
+  background: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.45);
+  transition: width 0.06s linear;
+}
+
+/* Geometric Lusion-weight "S" Logo Emblem */
+.lusion-preloader-s-mark {
+  position: relative;
+  width: clamp(92px, 11vw, 130px);
+  height: clamp(92px, 11vw, 130px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.68) rotate(-8deg);
+  transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.28s ease;
+}
+
+.lusion-preloader-s-mark.is-visible {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+#preloader.lusion-exact-preloader.is-revealing .lusion-preloader-s-mark {
+  transform: scale(14);
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.55s ease 0.15s;
+}
+
+.lusion-preloader-s-outline {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 28px rgba(26, 47, 251, 0.38));
+}
+
+.lusion-preloader-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  transition: opacity 0.35s ease;
+}
+
+#preloader.lusion-exact-preloader.is-revealing .lusion-preloader-meta {
+  opacity: 0;
+}
+
+/* Bottom-left Giant Rolling Odometer Percent Counter (matching Lusion's #preloader-percent-digits) */
+#preloader-percent-digits {
+  position: fixed;
+  bottom: clamp(1rem, 2.8vw, 2.2rem);
+  left: clamp(1rem, 2.8vw, 2.6rem);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  font-size: clamp(4.8rem, 11vw, 11.5rem);
+  height: 1.2em;
+  line-height: 1.2em;
+  color: #ffffff;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.45s ease;
+}
+
+#preloader.lusion-exact-preloader.is-revealing #preloader-percent-digits {
+  transform: translateY(35%);
+  opacity: 0;
+}
+
+.preloader-percent-digit {
+  position: relative;
+  width: 0.64em;
+  height: 1.2em;
+  overflow: hidden;
+  text-align: center;
+}
+
+.preloader-percent-digit-reel {
+  display: block;
+  will-change: transform;
+  transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preloader-percent-digit-num {
+  display: block;
+  width: 100%;
+  height: 1.2em;
+  line-height: 1.2em;
+  text-align: center;
+}
+
+.preloader-percent-symbol {
+  font-size: 0.24em;
+  line-height: 1;
+  margin-left: 0.16em;
+  align-self: flex-start;
+  margin-top: 0.45em;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.08em;
+}
+
+.lusion-preloader-skip {
+  position: fixed;
+  bottom: clamp(1.25rem, 3vw, 2.4rem);
+  right: clamp(1.25rem, 3vw, 2.6rem);
+  z-index: 4;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, opacity 0.35s ease;
+}
+
+.lusion-preloader-skip:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+#preloader.lusion-exact-preloader.is-revealing .lusion-preloader-skip {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 812px) {
+  #preloader-percent-digits {
+    font-size: clamp(4.2rem, 19vw, 7.5rem);
+    bottom: 1.25rem;
+    left: 1.15rem;
+  }
+  .lusion-preloader-stage {
+    width: 120px;
+    height: 120px;
+  }
+  .lusion-preloader-s-mark {
+    width: 78px;
+    height: 78px;
+  }
+  .lusion-preloader-meta {
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+  }
+}
